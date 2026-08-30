@@ -1,0 +1,28 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.11
+    commands:
+      - echo "Installing dependencies required for the project..."
+      - pip install -r requirements.txt
+
+  pre_build:
+    commands:
+      - echo "Checking dataset and directories..."
+      - ls -la
+
+  build:
+    commands:
+      - echo "Training the Random Forest model and evaluating performance..."
+      - python train.py
+
+  post_build:
+    commands:
+      - echo "Build completed successfully on $(date)"
+      - echo "Exporting serialised model file (model.pkl)..."
+
+artifacts:
+  files:
+    - 'model.pkl'
